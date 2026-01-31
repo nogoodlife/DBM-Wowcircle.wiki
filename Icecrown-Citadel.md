@@ -1,6 +1,5 @@
-## Icecrown Citadel
+- ## LordMarrowgar
 
-- ### LordMarrowgar
   - [x] BoneSpike: SPELL_CAST_START pull+15, cd=18
     - pull:14.97
     - cd 18.16
@@ -11,7 +10,8 @@
     - pull:44.88
     - I've never seen 2 Whirlwinds, so... what CD ?
 
-- ### LadyDeathwhisper
+- ## LadyDeathwhisper
+
   - [x] Adds: pull+9, cd=45 always, no restart on phase2
     - check adds cd on normals ?
   - [x] DominateMind: SPELL_CAST_SUCCESS pull+30, cd=40
@@ -38,11 +38,13 @@
     - [ ] filter players without interrupts - dbm-core.lua/CheckInterruptFilter
       - [x] full ignore for PRIEST, WARLOCK, PALADIN, DRUID for now
 
-- ### GunshipBattle
+- ## GunshipBattle
+
   - [X] Adds: pull+12, cd = 60 ?
   - [x] BelowZero: pull+39(Alliance)/+37(Horde) ? < it autocorrects itself later
 
-- ### DeathbringerSaurfang
+- ## DeathbringerSaurfang
+
   - [ ] CombatStart: Alliance=100.35, Horde=100.35 ?
     - 100.30 > 100.35 ? 100.4 ?
   - [x] CallBloodBeast: SPELL_SUMMON pull+40, cd=40
@@ -60,7 +62,8 @@
     - [x] pull:20.05
     - [x] cd 20.11, 20.00
 
-- ### Rotface (right)
+- ## Rotface (right)
+
   - [x] WallSlime: CHAT_MSG_MONSTER_YELL pull+25, cd=20.5
     - [x] pull 26.39
     - [x] cd 20.56 20.57 20.58 20.55
@@ -75,7 +78,8 @@
   - [x] StickyOoze: SPELL_CAST_START cd=15
     - cd 15.05, 15.08 (25nm)
 
-- ### Festergut (left)
+- ## Festergut (left)
+
   - [ ] Goo
     - [] check cd for 10/25 hc
   - [ ] GasSpore: SPELL_CAST_SUCCESS pull+v20-25 ? cd=v40.6-50.3 ?
@@ -92,7 +96,8 @@
     - no timers ? is it random or what ?
     - куда прикрутить отображение ренжи до боя ?
 
-- ### Putricide
+- ## Putricide
+
   - [x] SlimePuddle: SPELL_CAST_SUCCESS pull+10, phase2+10.5, phase3+23.5, cd=35
     - pull+9.91
     - phase2+15.66
@@ -115,7 +120,8 @@
     - [x] no phase3 timer because of distance between boss and tank
     - [x] cd 10.23, 10.06, 10.02
 
-- ### BPCouncil
+- ## BPCouncil
+
   - TargetSwitch: SPELL_AURA_APPLIED cd=46.5 ?
     - 70952 (valanar mid) 70981 (keleseth left) 70982 (taldaram right)
       - 70952 pull:0.05
@@ -145,7 +151,8 @@
     - nmpull:15.92/[Valanar Empowered/0.05] 15.88, 12.53, 14.56, Keleseth Empowered/3.44, 8.91/12.34
       - cd 12.34-14.56 ?
 
-- ### Lanathel
+- ## Lanathel
+
   - [x] FirstBite: pull+15
     - pull:14.89
   - [x] PactDarkfallen: SPELL_AURA_APPLIED pull+15, InciteTerror+25.5, cd=30.5
@@ -165,7 +172,8 @@
     - check pull/cd timers for 10nm/10hc/25nm, cd timer for 25hc
       - 25nm pull:130.84 - but it starts moving 3s before
 
-- ### Valithria
+- ## Valithria
+
   - [x] Suppressers: pull+70 > 61 > 61 > 61 > ?
   - [x] BlazingSkeleton: pull+30 > 61 > 62 > 63 ?
   - [x] Abom: pull+5 > 60 > 60 > 60 ?
@@ -173,7 +181,8 @@
     - pull:47.42
     - cd 48.00, 47.80
 
-- ### Sindragosa
+- ## Sindragosa
+
   - [x] Airphase: CHAT_MSG_MONSTER_YELL pull+50, cd=120
     - pull:49.89
     - cd 120.09
@@ -209,7 +218,8 @@
     - cd 29.19 29.18 28.28 | phase2 cd 31.64 32.00 ?
       - var timer v29-32 ?
 
-- ### LichKing
+- ## LichKing
+
   - [x] Infest: SPELL_CAST_START pull+5, phase2+17, cd="v21-24"
     - pull 5.04 5.06
     - phase2 17.45 17.55

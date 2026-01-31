@@ -1,13 +1,13 @@
-## Ruby Sanctum
+- ## Baltharus
 
-- ### Baltharus
   - make SplitSoon specWarning, and RepellingWave - smoll warning
   - [ ] BladeTempest: SPELL_AURA_APPLIED pull+17 ? cd=28 ?
     - pull+16.70 16.62 16.67
     - cd 28.45, 26.96, 27.01, 28.50 27.04, 28.46 25.53
     - no boss2/boss3 frames on circle so no start timer for new boss copy ?
   
-- ### Saviana
+- ## Saviana
+
   - [ ] Conflag: pull+27.5, cd=50 ?
     - conflag UNIT_SPELLCAST_SUCCEEDED pull+28.54 28.62
     - beacon SPELL_AURA_APPLIED pull+27.47 27.58
@@ -16,7 +16,8 @@
     - cd 24.37 (pause on airphase, resume on landing)
   - [x] FlightL pull+23, cd=37
 
-- ### Zarithrian
+- ## Zarithrian
+
   - [x] Fear: SPELL_CAST_START pull+14, cd=40
     - pull+13.98 13.95
     - cd 40.13 40.11
@@ -26,7 +27,8 @@
     - cd 42.09 42.08
       - check if variable cd
 
-- ### Halion
+- ## Halion
+
   - needs phase2 boss2target sync from inside tank for proper ShadowBreath/SoulConsumption timers on phase2 ?
   - needs phase3 boss1target sync from outside tank for proper FieryBreath/FieryCombustion timers on phase3 ?
     - [after they fix this issue](https://forum.wowcircle.com/showthread.php?t=1370513)
