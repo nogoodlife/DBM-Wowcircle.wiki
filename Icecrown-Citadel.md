@@ -1,6 +1,6 @@
 ## Icecrown Citadel
 
-- ### [ ] LordMarrowgar
+- ### LordMarrowgar
   - [x] BoneSpike: SPELL_CAST_START pull+15, cd=18
     - pull:14.97
     - cd 18.16
@@ -11,7 +11,7 @@
     - pull:44.88
     - I've never seen 2 Whirlwinds, so... what CD ?
 
-- ### [ ] LadyDeathwhisper
+- ### LadyDeathwhisper
   - [x] Adds: pull+9, cd=45 always, no restart on phase2
     - check adds cd on normals ?
   - [x] DominateMind: SPELL_CAST_SUCCESS pull+30, cd=40
@@ -42,7 +42,7 @@
   - [X] Adds: pull+12, cd = 60 ?
   - [x] BelowZero: pull+39(Alliance)/+37(Horde) ? < it autocorrects itself later
 
-- ### [ ] DeathbringerSaurfang
+- ### DeathbringerSaurfang
   - [ ] CombatStart: Alliance=100.35, Horde=100.35 ?
     - 100.30 > 100.35 ? 100.4 ?
   - [x] CallBloodBeast: SPELL_SUMMON pull+40, cd=40
@@ -115,7 +115,7 @@
     - [x] no phase3 timer because of distance between boss and tank
     - [x] cd 10.23, 10.06, 10.02
 
-- ### BPCouncil - ой ляяяяя...
+- ### BPCouncil
   - TargetSwitch: SPELL_AURA_APPLIED cd=46.5 ?
     - 70952 (valanar mid) 70981 (keleseth left) 70982 (taldaram right)
       - 70952 pull:0.05
