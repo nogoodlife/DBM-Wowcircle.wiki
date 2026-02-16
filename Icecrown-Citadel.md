@@ -2,14 +2,14 @@
 
 ## LordMarrowgar
 
-  - [ ] **BoneSpike**: SPELL_CAST_START pull+15, cd=18
+- [ ] **BoneSpike**: SPELL_CAST_START pull+15, cd=18
     - pull:14.97
     - cd 18.16
     - add pause BoneSpike on Whirlwind cast start and resume on aura applied
       - or add +3s to current BoneSpike timer ?
     - check how it behaves on 10nm/10hc/25nm
 
-  - [x] **Whirlwind**: SPELL_CAST_START pull+45nm, cd=90 ?
+- [x] **Whirlwind**: SPELL_CAST_START pull+45nm, cd=90 ?
     - pull:44.88
     - I've never seen 2 Whirlwinds, so... what CD xD ?
 
@@ -213,35 +213,35 @@
 
 ## Valithria
 
-  - [ ] **Suppressers**: pull+70 > 61 > 61 > 61 > ?
+- [ ] **Suppressers**: pull+70 > 61 > 61 > 61 > ?
 
-  - [ ] **BlazingSkeleton**: pull+30 > 61 > 62 > 63 ?
+- [ ] **BlazingSkeleton**: pull+30 > 61 > 62 > 63 ?
 
-  - [ ] **Abom**: pull+5 > 60 > 60 > 60 ?
+- [ ] **Abom**: pull+5 > 60 > 60 > 60 ?
 
-  - [ ] **Portal**: UNIT_SPELLCAST_SUCCEEDED pull+45, cd=45
+- [ ] **Portal**: UNIT_SPELLCAST_SUCCEEDED pull+45, cd=45
     - pull:47.42
     - cd 48.00, 47.80
 
 ## Sindragosa
 
-  - [x] **Airphase**: CHAT_MSG_MONSTER_YELL pull+50, cd=120
+- [x] **Airphase**: CHAT_MSG_MONSTER_YELL pull+50, cd=120
     - pull:49.89
     - cd 120.09
 
-  - [ ] **Groundphase**: Airphase+44.2 (45.3workaround)
+- [ ] **Groundphase**: Airphase+45 ? (46s shedule)
     - Airphase+
       - 45.24 from 45.2workaround
       - 44.61 44.91 from UNIT_TARGET boss1target
     - 45.3 for now, check it proper grounding works or it fires from workaround only
 
-  - [ ] **UnchainedMagic**: SPELL_CAST_SUCCESS pull+10.5 ? SindragosaLanded+13 ? cd=33.5 ?
+- [ ] **UnchainedMagic**: SPELL_CAST_SUCCESS pull+10.5 ? SindragosaLanded+13 ? cd=33.5 ?
     - pull 11.18 10.83
     - SindragosaLanded+13.84 13.13 OR stage1.5+59.08 57.73?
     - cd 34.64 32.48 31.91 31.72
     - need keep arg for cd ? cuz it can be delayed by other casts
 
-  - [x] **FrostBreath**: SPELL_CAST_START varCD=20-25
+- [x] **FrostBreath**: SPELL_CAST_START varCD=20-25
     - add pull and SindragosaLanded timers ?
       - pull+11.52
       - SindragosaLanded+12.28 
@@ -249,18 +249,18 @@
     - cd 21.72 21.60 21.25 22.91
       - idk if var timers need keep arg ? bcz it can be delayed by other casts
 
-  - [x] **IcyGrip**
+- [x] **IcyGrip**
     - no events at all ?
     - it can be delayed by other casts
 
-  - [ ] **BlisteringCold**: SPELL_CAST_START pull+v33.5-35 ? SindragosaLanded+v37-38.5, Phase2+v35-36.5, cd=v66-67.5 ?
+- [ ] **BlisteringCold**: SPELL_CAST_START pull+v33.5-35 ? SindragosaLanded+v37-38.5, Phase2+v35-36.5, cd=v66-67.5 ?
     - pull+36.42 35.00 | -1.5=34.92 33.5
     - SindragosaLanded+38.74 38.50 | -1.5=37.24 37.00
     - phase2+36.60 | -1.5=35.1
       - -1.5 cuz ~1.5s between IcyGrip and BlisteringCold
     - it can be delayed by delayed IcyGrip
 
-  - [ ] **TailSmash**: SPELL_CAST_START pull+20, SindragosaLanded+20 ? cd=29
+- [ ] **TailSmash**: SPELL_CAST_START pull+20, SindragosaLanded+20 ? cd=29
     - pull+19.97 19.98
     - SindragosaLanded+20.09 21.41 19.39
     - cd 29.19 29.18 28.28 | phase2 cd 31.64 32.00 ?
@@ -270,42 +270,42 @@
 
 ## LichKing
 
-  - [ ] **Infest**: SPELL_CAST_START pull+5, phase2+17, cd="v21-24"
+- [ ] **Infest**: SPELL_CAST_START pull+5, phase2+17, cd="v21-24"
     - pull 5.04 5.06
     - phase2 17.45 17.55
     - cd 23.89, 21.66 21.41, 22.59, 24.58, 23.81, 22.64, 21.63, 22.09
 
-  - [x] **DrudgeGhouls**: SPELL_CAST_START 70358 pull+10, cd=30
+- [x] **DrudgeGhouls**: SPELL_CAST_START 70358 pull+10, cd=30
     - pull:10.58 10.02
     - cd 30.03, 30.06, 29.98, 30.08, 30.08, 30.02, 30.02, 30.06   
 
-  - [x] **Trap**: SPELL_CAST_START pull+15, cd=15
+- [x] **Trap**: SPELL_CAST_START pull+15, cd=15
     - pull:15.08
     - cd 16.03, 15.08, 15.09, 16.81, 15.02
       - cd var timer "v15-17" or nah ?
 
-  - [ ] **ShamblingHorror**: SPELL_SUMMON pull+20, cd=60
+- [ ] **ShamblingHorror**: SPELL_SUMMON pull+20, cd=60
     - [x] pull+21.05
     - [x] cd 60.11, 60.05, 60.05, 60.08
     - Enrage/aoe timers ?
 
-  - [ ] **NecroticPlague**: SPELL_CAST_SUCCESS pull+30, cd=30
+- [ ] **NecroticPlague**: SPELL_CAST_SUCCESS pull+30, cd=30
     - 25hc pull+31.02 | 25 nm pull:30.09
       - check if normal and heroic have different pull timers
     - cd 30.08, 30.02, 32.02, 30.05, 30.08, 30.03, 30.08
 
-  - [x] **RagingSpirit**: SPELL_CAST_SUCCESS 69200 phase1.5+3, phase1.5cd=22, phase2.5+5, phase2.5cd=17
+- [x] **RagingSpirit**: SPELL_CAST_SUCCESS 69200 phase1.5+3, phase1.5cd=22, phase2.5+5, phase2.5cd=17
     - phase1.5 3.14 3.03
     - phase2.5 4.91 4.99
     - cd phase1.5 22.02, 22.12 22.02, 22.14
     - cd phase2.5 17.06, 17.10, 17.03 17.17, 17.03, 17.02  
 
-  - [ ] **SoulShriek**: SPELL_CAST_START > RagingSpirit+"v21-23.5", cd=12
+- [ ] **SoulShriek**: SPELL_CAST_START > RagingSpirit+"v21-23.5", cd=12
     - after RagingSpirit spell_cast_success 21.41 23.44 21.66; 22.28 22.48 21.98
     - cd 12.24
     - no idea how it behaves after phase3 frostmourne room
 
-  - [ ] **Soulreaper**: SPELL_CAST_SUCCESS phase2+32, phase3=37.5, leftFrostmourne+12.4, cd=34 ?
+- [ ] **Soulreaper**: SPELL_CAST_SUCCESS phase2+32, phase3=37.5, leftFrostmourne+12.4, cd=34 ?
     - phase2+31.46 31.67
     - phase3+37.89 -25nm
     - leftFrostmoure 12.71 | 12.44
@@ -313,7 +313,7 @@
       - need keep arg ? var timer ? different cd on p2/p3 ? what ?
     - 10hc logs where ?
 
-  - [ ] **Defile**: SPELL_CAST_START phase2+37, phase3+32 ? leftFrostmourne+1.4, cd=32 ?
+- [ ] **Defile**: SPELL_CAST_START phase2+37, phase3+32 ? leftFrostmourne+1.4, cd=32 ?
     - phase2+36.96 37.02
     - phase3 32.97 -25nm
     - leftFrostmourne+1.40 1.39
@@ -321,28 +321,29 @@
       - make var timer "v32-35" ?
     - 10hc logs where
     
-  - [ ] **SummonValkyr**: SPELL_SUMMON phase2+16.50, cd=48.5
-    - use CHAT_MSG_MONSTER_YELL instead of SPELL_SUMMON
-      - ruRU "Валь'кира, твой господин зовет!"
-      - enUS ""
-      - Stage2+15.44, cd = 47.60, 48.24
-
+- [ ] **SummonValkyr**: SPELL_SUMMON phase2+16.50, cd=48.5
+    - Stage2+15.44, cd = 47.60, 48.24
     - phase2+16.58
     - cd 49.5 between 1st valks in a pack, but 1 sometimes missing, soo... cd = 48.5 +keep ?
     - missing UNIT_SPELLCAST_SUCCEEDED, using SPELL_SUMMON
     - sometimes missing first phase2 SPELL_SUMMON event
+    - use CHAT_MSG_MONSTER_YELL instead of SPELL_SUMMON
+      - ruRU "Валь'кира, твой господин зовет!"
+      - enUS "Val'kyr, your master calls!"
+      - phase2+15.52 | 15.44 | 15.57 | 15.44 | 15.56
+      - cd = 48.25 | 47.60, 48.24 | 25nm 49.41
 
-  - [x] **VileSpirit**: SPELL_CAST_START phase3 ? leftFrostmourne+12, cd=30.5
+- [x] **VileSpirit**: SPELL_CAST_START phase3 ? leftFrostmourne+12, cd=30.5
     - phase3+47.17 -25nm ??? HUH ?
       - is it real cd or thats because someone died in HarvestSoul ?
     - leftFrostmourne+ 12.73 | 12.56
     - cd 30.71 30.99
     - 10hc/25nm logs where
 
-  - [ ] **HarvestSoul**: SPELL_CAST_SUCCESS phase3+11, cd=75 ?
+- [ ] **HarvestSoul**: SPELL_CAST_SUCCESS phase3+11, cd=75 ?
     - phase3+11.09
     - cd ?
 
-  - [x] **HarvestSoul(Heroic)**: SPELL_CAST_SUCCESS phase3+11, leftFrostmourne+56
+- [x] **HarvestSoul(Heroic)**: SPELL_CAST_SUCCESS phase3+11, leftFrostmourne+56
     - phase3+11.17
     - leftFrostmourne 56.47
