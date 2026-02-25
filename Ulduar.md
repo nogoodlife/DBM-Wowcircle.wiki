@@ -15,7 +15,29 @@
   - [ ] check weird duration or always 35s ? don't care, maybe next year
 
 ## Razorscale
+
+- **Turret 1-2-3-4**: only timers
+  - 25nm = 54-74-94.5-114.5, airPhase + 70-91-112-133 ?
+  - 10nm = 54-75 ? airPhase + 40-61
+  - maybe link with CHAT_MSG_RAID_BOSS_EMOTE: "Гарпунная пушка готова!"
+    - pull:53.59 | 53.58
+    - cd 20.00, 20.48, 20.10 | 20.00, 20.38, 20.01
+
+- **DeepBreath**: SPELL_CAST_START 63317, 64021
+  - cd=20.1 ?
+
+- **Grounded**: CHAT_MSG_MONSTER_YELL YellGround
+  - YellGround ruRU "Быстрее! Сейчас она снова взлетит!"
+  - timer = 45 ?
+
+- **FuseArmor**: UNIT_SPELLCAST_SUCCEEDED GetSpellInfo(64821) Плавящийся доспех
+  - phase2+15 ? cd=10.1 ?
+    - 25nm: phase2+15.05, cd= ?
+
 ## Ignis the Furnace Master
+
+
+
 ## XT-002 Deconstructor
 ## Assembly of Iron
 ## Kologarn

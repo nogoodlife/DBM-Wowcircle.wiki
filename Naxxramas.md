@@ -4,16 +4,16 @@ Naxxramas 25 HC : https://forum.wowcircle.com/showthread.php?t=845634
 
 ## Anub'Rekhan
 
-  - **Locust**: SPELL_CAST_START 28785 54021
-    - [x] 25HC: pull+70, cd=52, duration=23(3s cast +20s)
-    - check timers in 10/25nm, 10HC
+- **Locust**: SPELL_CAST_START 28785 54021
+  - [x] 25HC: pull+70, cd=52, duration=23(3s cast +20s)
+  - check timers in 10/25nm, 10HC
 
-  - **Impale**: SPELL_CAST_SUCCESS 28783, 56090
-    - 25HC: pull+ ? locustFade+ ? cd ?
-      - pull+17.27
-      - cd 15.02 18.11 11.36 14.88 18.51
-      - locustFade+12.12
-    - check timers in 10/25nm, 10HC
+- **Impale**: SPELL_CAST_SUCCESS 28783, 56090
+  - 25HC: pull+ ? locustFade+ ? cd ?
+    - pull+17.27
+    - cd 15.02 18.11 11.36 14.88 18.51
+    - locustFade+12.12
+  - check timers in 10/25nm, 10HC
 
 ## Faerlina
 
