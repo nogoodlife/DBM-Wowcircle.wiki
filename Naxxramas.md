@@ -75,4 +75,21 @@ Naxxramas 25 HC : https://forum.wowcircle.com/showthread.php?t=845634
 
   - Sapphiron
 
-  - Kel'Thuzad
+## Kel'Thuzad
+
+- **timerManaBomb** SPELL_CAST_SUCCESS 27819
+  - cd=v25-31.26 ?
+    - 25hc pull:258.19/[Stage 1/0.00, Stage 2/213.04] 45.15/258.19, 31.55, Stage 3/17.24, 17.25/34.50, 32.47, 26.91
+
+
+- **timerFrostBlast** SPELL_CAST_SUCCESS 27808
+  - cd=v35.5-42.67 ?
+
+- **timerFissureCD** SPELL_CAST_SUCCESS 27810
+  - missing SPELL_CAST_SUCCESS 27810
+  - only SPELL_SUMMON 27810 exists
+    - cd=v14.2-17.0 ?
+    - 25hc pull:254.03/[Stage 1/0.00, Stage 2/213.04] 40.99/254.03, 0.00, 0.00, 16.34, 0.00, 0.00, 16.33, 0.00, 0.00, 16.22, 0.00, 0.00, Stage 3/4.07, 10.67/14.74, 0.00, 0.00, 15.00, 0.00, 0.00, 16.94, 0.00, 0.00, 16.55, 0.00, 0.00, 14.21, 0.00, 0.00
+
+- timerMCCD SPELL_CAST_SUCCESS 28410
+  - 

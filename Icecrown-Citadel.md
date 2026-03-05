@@ -2,65 +2,63 @@
 
 ## Lord Marrowgar
 
-- [x] **timerBoneSpike**: SPELL_CAST_START pull+15, cd=18
-    - pull:14.97 | 14.97
-    - cd 18.16 | 18.01 17.98
-    - [x] pause timerBoneSpike on Whirlwind 69076 SPELL_CAST_START and resume on Whirlwind 69076 SPELL_AURA_APPLIED
-      - or maybe add +3s to current BoneSpike timer ?
-      - check how it behaves on 10nm/10hc/25nm
+- [x] **timerBoneSpike**: SPELL_CAST_START 69057, 70826, 72088, 72089; 73144, 73145
+  - pull+15, cd=18; 25nm > Bone Storm removed+15
+    - [x] 25hc pause timerBoneSpike on Whirlwind 69076 SPELL_CAST_START and resume on Whirlwind 69076 SPELL_AURA_APPLIED
+    - 25nm pull:15.01, 18.07, Bone Storm removed:15.01, 18.08, 18.05, Bone Storm removed:15.10, 18.09, 18.06
 
 - [x] **timerWhirlwindCD**: SPELL_CAST_START 69076
-  - pull+45, cd=90 ?
-    - pull:44.88 | 44.95
-    - I've never seen 2 Whirlwinds, so... what CD xD ?
+  - pull+45, cd=90
+    - 25nm pull:45.06, Bone Storm applied/3.04, Bone Storm removed/30.02, 57.34/87.36/90.39, Bone Storm applied/3.06, Bone Storm removed/30.15, 57.45/87.59/90.65,
 
 ## Lady Deathwhisper
 
-  - [x] **Adds**: pull+9, cd=45 always, no restart on phase2
+- [x] **Adds**: pull+9, cd=45 always, no restart on phase2
     - check adds cd on normals ?
+      - no adds on p2 on 25nm or what?
 
-  - [x] **timerDominateMindCD**: SPELL_CAST_SUCCESS 71289 pull+30, cd=40
-    - 31.66 | 29.90
+- [x] **timerDominateMindCD**: SPELL_CAST_SUCCESS 71289
+  - pull+30, cd=40
+    - pull:31.66 | 29.90
     - cd 40.06, 40.17, 40.03 | 40.01 40.01
       - always same cd, no restart on phase2
     - [ ] add 3s prewarning when people should use their fears, ams, etc. ?
       - [x] make it NewCDCountTimer by default
       - check remove buffs list, its clearly missing some spells?
 
-  - [ ] **timerTouchInsignificanceCD**: SPELL_CAST_SUCCESS 71204 phase2+6, cd=6
-    - phase2+6.38 | 8.34
-    - cd 6.38, 6.39, 6.17, 7.50, 7.38, 8.30 | 6.59 7.69 8.09 8.25 9.85
-    - cd 7.76, 6.07, 8.21, 6.46, 8.79, 8.17, 8.84, 7.27, 7.47, 8.41, 8.12
-      - var timer? or diff bcz of tank range ?
+- [ ] **timerTouchInsignificanceCD**: SPELL_CAST_SUCCESS 71204
+  - phase2+6, cd=6
+    - 25nm Stage2:8.16, 10.35, 8.42, 6.39, 8.34, 6.70, 7.74, 8.50, 6.27, 8.32, 10.54, 8.21, 8.41, 8.33, 8.43, 8.84, 7.63, 6.50, 8.30
+      - varTimer v6.3-10.6 ?
 
-  - [ ] **timerSummonSpiritCD**: SPELL_SUMMON 71426 phase2+13, cd=13.5
-    - phase2+13.80 | 13.53
-    - cd 15.6 14.01 | 15.83 15 16.82
-      - sometimes missing 1 spell_summon event ...
-    - [ ] return to UNIT_SPELLCAST_SUCCEEDED
-      - 25HC: GetSpellInfo(72478) ??? Призыв дух**ов** 
-        - phase2+11.99
-        - cd 14.90, 15.53, 15.35, 14.85, 16.62
-      - 25nm:  GetSpellInfo(72478) ??? Призыв дух**ов** 
-        - phase2+12.05
-        - cd 13.39, 13.28
-      - check what spell name in 10nm/10hc ?
+- [ ] **timerSummonSpiritCD**: SPELL_SUMMON 71426
+  - sometimes missing SPELL_SUMMON events ...
+  - phase2+12, cd=v12.7-16.9 ?
+  - [x] return to UNIT_SPELLCAST_SUCCEEDED
+    - 25HC: GetSpellInfo(72478) ??? Призыв дух**ов** 
+      - Stage2:11.99, 14.90, 15.53, 15.35, 14.85, 16.62
+    - 25nm:  GetSpellInfo(72478) ??? Призыв дух**ов** 
+      - Stage2:12.05, 13.39, 13.28
+      - Stage2:12.08, 13.97, 15.51, 15.66, 13.57, 14.87, 14.47, 14.10
+      - Stage2:12.32, 16.74, 14.72, 14.44, 14.77, 14.60, 14.51, 14.82, 12.71, 14.10, 14.83
+      - stage2:12.20, 16.86, 14.03, 14.91, 14.64, 14.72, 16.50, 13.52, 15.66, 13.88, 14.89, 12.91
+    - check what spell name in 10nm/10hc ?
 
-  - [x] **timerFrostboltVolleyCD**: SPELL_CAST_SUCCESS 72905, 72906, 72907, 72908
-    - phase2+20, cd=20
-      - phase2+20.08 | 20.06
-      - cd 20.00 | 20.11, 20.02, 20.04
+- [x] **timerFrostboltVolleyCD**: SPELL_CAST_SUCCESS 72905, 72906, 72907, 72908
+  - phase2+20, cd=20
+    - phase2+20.08 | 20.06
+    - cd 20.00 | 20.11, 20.02, 20.04
 
-  - [x] **Frostbolt**
-    - added filter specWarnFrostbolt when interrupt on cd
-    - add filter for players without interrupts - dbm-core.lua/CheckInterruptFilter
-      - full ignore for PRIEST, WARLOCK, PALADIN, DRUID for now
+- [x] **Frostbolt**
+  - [x] added filter specWarnFrostbolt when interrupt on cd
+  - [ ] add filter for players without interrupts - dbm-core.lua/CheckInterruptFilter
+    - [x] full ignore for PRIEST, WARLOCK, PALADIN, DRUID for now
 
 ## Gunship Battle
 
-  - [x] **Adds**: pull+12, cd = 60 ?
+- [x] **Adds**: pull+12, cd = 60 ?
 
-  - [x] **BelowZero**: pull+39(Alliance)/+37(Horde) ? < it autocorrects itself later
+- [x] **BelowZero**: pull+39(Alliance)/+37(Horde) ? < it autocorrects itself later
 
 ## Deathbringer Saurfang
 
@@ -72,7 +70,8 @@
   - pull+40, cd=40
     - sometimes missing all SPELL_SUMMON events for full 1rst pack ...
     - but we still need this to get beasts GUIDs =_=
-      - or is it ok to use CID instead of GUIDs + skipMarked ScanForMobs arg ?
+      - maybe scan CID instead of GUIDs
+        - how ScanForMobs works?
   - [ ] use SPELL_CAST_SUCCESS 72172, 72173 72356, 72357, 72358 for timer
   - or UNIT_SPELLCAST_SUCCEEDED boss1 > spellname=GetSpellInfo(72173)
     - check if events exist on 10nm/10hc/25nm
@@ -188,66 +187,96 @@
 
 ## BPCouncil
 
-  - **TargetSwitch**: SPELL_AURA_APPLIED cd=46.5 ?
-    - 70952 (valanar mid) 70981 (keleseth left) 70982 (taldaram right)
-      - 70952 pull:0.05
-      - 70981 pull:46.45 (valanar+46.41)
+- [x] **timerTargetSwitch**: SPELL_AURA_APPLIED
+  - 70952 (valanar mid) 70981 (keleseth left) 70982 (taldaram right)
+  - cd=46.5 ? 
+  - [ ] maybe varTimer v46.35-46.6 ?
+    - 25hc pull:0.05 | 0.01 | 0.13
+    - 25hc 1rst+46.41 | 1rst+46.57 | 1st+46.36 | 2nd+46.54 | 2nd+46.57
 
-  - **KineticBomb**: UNIT_SPELLCAST_SUCCEEDED pull+24, cd=18
-    - pull:24.34
-    - cd 19.50 18.86
-      - check if different cd in 10nm/10hc
+- [ ] **timerKineticBombCD**: UNIT_SPELLCAST_SUCCEEDED GetSpellInfo(72080)
+  - pull+24 ? cd=18 ?
+    - 25hc pull:23.92, 18.77, 21.36, 23.14, 22.35
+    - 25hc pull:22.21, 22.17, 24.06, 21.76
+      - check if different cd in 10nm/10hc/25nm
 
-  - **GlitteringSparks**: UNIT_SPELLCAST_SUCCEEDED no pull timer ? cd=v20-21 for now ?
+- [ ] **timerGlitteringSparksCD**: UNIT_SPELLCAST_SUCCEEDED GetSpellInfo(71807)
+  - no pull timer ? cd=v20-21 for now ?
     - pull:14.05/[Valanar Empowered/0.05] 14.00
     - cd 20.97
+    - 25hc pull:14.61/[Valanar Empowered/0.01] 14.60, 19.08, Taldaram Empowered/12.89, 17.69/30.58
+    - pull:14.88/[Valanar Empowered/0.13] 14.75, 20.02, Taldaram Empowered/11.59, 34.97/46.56
+  - [ ] remove this timer or what? v17.7-46.6 cd = complete bullshit
+  - maybe i don't understand how it works ?
 
-  - **ShockVortex**: SPELL_CAST_START cd=18.2 ?
-    - cd 20.50
-
-  - **EmpoweredShockVortex**: SPELL_CAST_START pull+18.2, cd=30 ?
+- [ ] **timerEmpoweredShockVortex**: SPELL_CAST_START 72039, 73037, 73038, 73039
+  - pull+18.2 ? cd=30
+    - [ ] pull v15.5-18.5 ?
     - pull:18.23/[Valanar Empowered/0.05] 18.19
-    - cd ?
-    - check if variant timers
-    - what start timer after 2nd valanar phase ?
+    - 25hc pull:15.64/[Valanar Empowered/0.01] 15.63, 29.99
+    - 25hc pull:16.64/[Valanar Empowered/0.13] 16.52
 
-  - **ConjureFlames**: SPELL_CAST_START cd=20 ?
-    - nmpull:20.00/[Valanar Empowered/0.05] 19.95, Keleseth Empowered/26.45, 1.98/28.44
-  
-  - **EmpoweredFlames**
-    - added SendSync, no idea if it works xD
-      - bcz no CHAT_MSG_RAID_BOSS_EMOTE sometimes
-      - CHAT_MSG_RAID_BOSS_EMOTE(msg, _, _, _, target)
-        - maybe if no target, we still can get targetname from msg ? check if that needed
+- [ ] **timerShockVortex**: SPELL_CAST_START 72037
+  - cd=18.2 ? 
+    - [ ] cd varTimer v18.5-21.9 ?
+    - 25hc pull:75.66/[Valanar Empowered/0.01, Taldaram Empowered/46.57] 29.08/75.66, Keleseth Empowered/17.46, 1.59/19.05
+    - 25hc pull:46.74/[Valanar Empowered/0.13, Taldaram Empowered/46.36] 0.25/46.61, 18.52, 21.85
 
-  - **DarkNucleus**: SPELL_SUMMON pull+12 ? cd=10 ?
-    - nmpull:15.92/[Valanar Empowered/0.05] 15.88, 12.53, 14.56, Keleseth Empowered/3.44, 8.91/12.34
-      - cd 12.34-14.56 ?
+- [ ] **timerConjureFlamesCD**: SPELL_CAST_START 71718
+  - cd=20
+    - [ ] add pull timer 20, and cd v20-... ?
+    - 25nm pull:20.00/[Valanar Empowered/0.05] 19.95, Keleseth Empowered/26.45, 1.98/28.44
+    - 25hc pull:20.15/[Valanar Empowered/0.01] 20.14, 23.10, Taldaram Empowered/3.33, Keleseth Empowered/46.54",
+    - 25hc pull:20.12/[Valanar Empowered/0.13] 19.99, 20.45, Taldaram Empowered/5.92, Keleseth Empowered/46.57"
+
+- **EmpoweredFlames**: > timerConjureFlamesCD SPELL_CAST_START 72040
+  - [ ] need its own timer, taldaram+v21.7-25.1 ? cd v16-17.9 ?
+  - [x] added SendSync, no idea if it works xD
+    - bcz no CHAT_MSG_RAID_BOSS_EMOTE sometimes
+    - CHAT_MSG_RAID_BOSS_EMOTE(msg, _, _, _, target)
+  - SPELL_CAST_START 72040
+    - 25hc pull:71.65/[Valanar Empowered/0.01, Taldaram Empowered/46.57] 25.07/71.64, 16.10, Keleseth Empowered/5.37"
+    - 25hc pull:68.22/[Valanar Empowered/0.13, Taldaram Empowered/46.36] 21.73/68.09, 17.85, Keleseth Empowered/6.99"
+
+- [ ] **timerDarkNucleusCD**: SPELL_SUMMON 71943
+  - pull+12 ? cd=10 ?
+    - [ ] pull v12.79-15.92 ? cd v12.22-16.08 ?
+    - 25nm pull:15.92/[Valanar Empowered/0.05] 15.88, 12.53, 14.56, Keleseth Empowered/3.44, 8.91/12.34
+    - 25hc pull:14.25/[Valanar Empowered/0.01] 14.25, 12.56, 14.16, Taldaram Empowered/5.60, 8.91/14.51, 12.35, 14.98, Keleseth Empowered/10.30, 5.78/16.08
+    - pull:12.79/[Valanar Empowered/0.13] 12.66, 10.16, 14.06, Taldaram Empowered/9.48, 4.76/14.24, 12.22, 14.52, 14.44
 
 ## Lanathel
 
-  - [x] **FirstBite**: pull+15
+- [x] **FirstBite**: pull+15
     - pull:14.89
 
-  - [x] **PactDarkfallen**: SPELL_AURA_APPLIED pull+15, InciteTerror+25.5, cd=30.5
-    - pull:14.98
-    - InciteTerror+25.44
-    - cd 30.59, 30.55, 30.52
+- [x] **timerNextPactDarkfallen**: SPELL_AURA_APPLIED 71340
+  - pull+15, InciteTerror+25.5, cd=30.5
+    - 25hc pull:14.98, 30.59, 30.55, 30.52, Incite Terror:25.44
+    - 25hc pull:15.12, 30.56, 30.64, 30.53, Incite Terror:25.52, 30.59
+    - 25hc pull:15.03, 30.50, 30.59, 30.50, Incite Terror:25.45, 30.57
 
-  - [ ] **SwarmingShadows**: CHAT_MSG_RAID_BOSS_EMOTE pull+30.5, InciteTerror+30.5, cd=30.5
-    - pull:30.48
-    - InciteTerror+
-    - cd 30.48, 30.55, 30.55
+- [x] **timerNextSwarmingShadows**: CHAT_MSG_RAID_BOSS_EMOTE SwarmingShadows
+  - pull+30.5, InciteTerror+30.5, cd=30.5
+    - pull:30.48 | 30.42
+    - InciteTerror+30.50
+    - cd 30.48, 30.55, 30.55 | 30.48, 30.66, 30.58, 30.52
 
-  - **BloodBolt**: SPELL_CAST_SUCCESS no pull+ timer ? no InciteTerror+ timer ? cd=v10-15
-    - pull:21.50
-    - InciteTerror+13.98
-    - cd 14.73, 14.30, 12.77, 11.42, 10.94, 10.97, 10.13, 12.05, 10.47
-      - v10.47-14.73
+- **timerBloodBoltCD**: SPELL_CAST_SUCCESS 71818, 71819, 71820, 71821
+  - no pull+ timer ? no InciteTerror+ timer ? cd=v10-15
+    - 25hc pull:21.61, 0.00, 11.72, 0.00, 14.35, 0.00, 12.34, 0.00, 13.43, 0.00, 12.69, 0.00, 10.11, 0.00, 12.35, 0.00, 14.58, 0.00, Incite Terror/7.79, 14.00/21.79, 0.00, 10.33, 0.00, 1.94, 0.00, 9.49, 0.00, 4.91, 0.00, 7.85, 0.00, 6.99
+    - 25hc pull:23.47, 0.00, 14.74, 0.00, 14.83, 0.00, 12.84, 0.00, 10.76, 0.00, 14.24, 0.00, 10.97, 0.00, 11.89, 0.00, Incite Terror/17.28, 7.38/24.65, 0.00, 12.79, 0.00, 4.25, 0.00, 10.80, 0.00, 1.46, 0.00, 11.46, 0.00, 1.93, 0.00, 8.69, 0.00, 2.98
+  - v10-15 before InciteTerror, remove timer after InciteTerror bcz its bullshit ?
+    - [ ] or just delete it completely
+  - check how it works in 10nm/10hc/25nm
 
-  - [ ] **InciteTerror**: SPELL_CAST_SUCCESS pull+127(25nm/hc), pull+124(10nm/hc), cd=100
-    - check pull/cd timers for 10nm/10hc/25nm, cd timer for 25hc
-    - 25nm pull:130.84 - but it starts moving 3s before = 127
+- [ ] **timerNextInciteTerror**: SPELL_CAST_SUCCESS 73070
+  - 10nm/10hc pull+124 ? cd=120 ?
+  - 25nm/25hc pull+127, cd=100 ?
+    - check pull/cd timers for 10nm/10hc, cd timer for 25nm/25hc
+    - 25nm pull:130.84
+    - 25hc pull:131.00 | 131.03
+      - [ ] make it NewVarTimer v127-131; 127 - boss start moving, 131 - actual cast
 
 # Frostwing Halls
 
@@ -259,7 +288,8 @@
 
 - [ ] **Abom**: pull+5 > 60 > 60 > 60 ?
 
-- [ ] **Portal**: UNIT_SPELLCAST_SUCCEEDED pull+45, cd=45
+- [ ] **Portal**: UNIT_SPELLCAST_SUCCEEDED
+  - pull+45, cd=45
     - pull:47.42
     - cd 48.00, 47.80
 
@@ -269,42 +299,42 @@
     - pull:49.89
     - cd 120.09
 
-- [ ] **Groundphase**: Airphase+45 ? (46s shedule)
-    - Airphase+
-      - 45.24 from 45.2workaround
-      - 44.61 44.91 from UNIT_TARGET boss1target
-    - 45.3 for now, check it proper grounding works or it fires from workaround only
+- [x] **timerNextGroundphase**: UNIT_TARGET boss1
+  - v44.2-45.8, landingPhaseWorkaround shedule = 46.5
+    - Airphase+44.61 44.91 45.22 45.77 45.81 44.27 44.56 45.22
+  - Boss should be in target or focus for that event to appear on landing. Thats why we use Sync to recieve info from other dbm users
 
-- [ ] **UnchainedMagic**: SPELL_CAST_SUCCESS pull+10.5 ? SindragosaLanded+13 ? cd=33.5 ?
-    - pull 11.18 10.83
-    - SindragosaLanded+13.84 13.13 OR stage1.5+59.08 57.73?
-    - cd 34.64 32.48 31.91 31.72
-    - need keep arg for cd ? cuz it can be delayed by other casts
+- [ ] **timerUnchainedMagic**: SPELL_CAST_SUCCESS 69762
+  - pull+v10.5-12.5, SindragosaLanded+v12.5-13.9, cd=v31.5-35
+    - need keep arg ? it can be delayed by other casts
+    - 25nm pull:12.49, 34.98, Stage1:13.80, 32.07, Stage1:12.60, 32.46
 
-- [x] **FrostBreath**: SPELL_CAST_START varCD=20-25
+
+- [x] **timerNextFrostBreath**: SPELL_CAST_START 69649, 71056, 71057, 71058 or 73061, 73062, 73063, 73064
+  - varCD=20-25
     - add pull and SindragosaLanded timers ?
-      - pull+11.52
-      - SindragosaLanded+12.28 
-      - no reset on phase2
-    - cd 21.72 21.60 21.25 22.91
-      - idk if var timers need keep arg ? bcz it can be delayed by other casts
+    - no reset on phase2
+    - cast can be delayed by other casts
+    - 25nm pull:9.84, 22.52, Stage1:11.98, 23.94, 22.86, Stage1:11.07, 22.83, 24.04
 
-- [x] **IcyGrip**
+- [ ] **IcyGrip**
     - no events at all ?
     - it can be delayed by other casts
 
-- [ ] **BlisteringCold**: SPELL_CAST_START pull+v33.5-35 ? SindragosaLanded+v37-38.5, Phase2+v35-36.5, cd=v66-67.5 ?
-    - pull+36.42 35.00 | -1.5=34.92 33.5
-    - SindragosaLanded+38.74 38.50 | -1.5=37.24 37.00
-    - phase2+36.60 | -1.5=35.1
-      - -1.5 cuz ~1.5s between IcyGrip and BlisteringCold
+- [ ] **timerNextBlisteringCold**: SPELL_CAST_START 70123, 71047, 71048, 71049
+  - pull+v33.5-36.5, SindragosaLanded+v37-40, Phase2+v35-36.5 ? cd=v66-67.5 ?
     - it can be delayed by delayed IcyGrip
+    - -1.5 cuz IcyGrip ~1.5s before BlisteringCold cast start
+    - 25nm pull:35.42, Stage1:39.78, Stage1:39.98    
 
-- [ ] **TailSmash**: SPELL_CAST_START pull+20, SindragosaLanded+20 ? cd=29
+- [x] **timerTailSmash**: SPELL_CAST_START 71077
+  - pull+20, SindragosaLanded+20 ? cd=29
     - pull+19.97 19.98
     - SindragosaLanded+20.09 21.41 19.39
-    - cd 29.19 29.18 28.28 | phase2 cd 31.64 32.00 ?
-      - var timer v28-32 ?
+    - cd 29.19 29.18 28.28 31.64 32.00
+      - cd var timer v28-32 ?
+    - 25nm pull:19.99, Stage1:21.40, 30.46, Stage1:19.39, 31.04
+
 
 # The Frozen Throne
 
@@ -372,6 +402,7 @@
       - enUS "Val'kyr, your master calls!"
       - phase2+15.52 | 15.44 | 15.57 | 15.44 | 15.56
       - cd = 48.25 | 47.60, 48.24 | 25nm 49.41
+      - 25nm Stage2:15.56, 48.43, 50.01
 
 - [x] **VileSpirit**: SPELL_CAST_START phase3 ? leftFrostmourne+12, cd=30.5
     - phase3+47.17 -25nm ??? HUH ?
