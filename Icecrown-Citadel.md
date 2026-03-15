@@ -62,20 +62,25 @@
 
 ## Deathbringer Saurfang
 
-- [ ] **CombatStart**: Alliance=100.35, Horde=100.35 ?
-    - 100.30 > 100.35 ? 100.4 ?
+- [ ] **CombatStart**: CHAT_MSG_MONSTER_YELL
+  - Alliance=100.45, Horde=99.83
+  - var timers? WUT ??? need more logs
+  - PullAlliance > INSTANCE_ENCOUNTER_ENGAGE_UNIT = 100.5 | 100.66
+    - PullAlliance RU	= "Все павшие воины Орды, все дохлые псы Альянса – все пополнят армию Короля-лича. Даже сейчас валь'киры воскрешают ваших покойников, чтобы те стали частью Плети!"
+    - PullAlliance EN	= "For every Horde soldier that you killed -- for every Alliance dog that fell, the Lich King's armies grew. Even now the val'kyr work to raise your fallen as Scourge."	
+  - PullHorde > INSTANCE_ENCOUNTER_ENGAGE_UNIT = 99.88
+    - PullHorde RU	= "Кор'крон, выдвигайтесь! Герои, будьте начеку. Плеть только что..."
+    - PullHorde EN	= "Kor'kron, move out! Champions, watch your backs. The Scourge have been..."
 
 - [ ] **timerCallBloodBeast**: 
   - SPELL_SUMMON 72172, 72173 72356, 72357, 72358
   - pull+40, cd=40
-    - sometimes missing all SPELL_SUMMON events for full 1rst pack ...
+    - sometimes missing all SPELL_SUMMON events ...
     - but we still need this to get beasts GUIDs =_=
-      - maybe scan CID instead of GUIDs
-        - how ScanForMobs works?
-  - [ ] use SPELL_CAST_SUCCESS 72172, 72173 72356, 72357, 72358 for timer
+      - maybe scan CID instead of GUIDs ?
+  - [ ] use SPELL_CAST_SUCCESS 72172, 72173 72356, 72357, 72358 for timer ?
   - or UNIT_SPELLCAST_SUCCEEDED boss1 > spellname=GetSpellInfo(72173)
     - check if events exist on 10nm/10hc/25nm
-    - and how it affects marking
   - [x] fix prewarning, from 10s to 5s
 
 - [x] **timerRuneofBlood**: SPELL_CAST_SUCCESS 72410
@@ -304,11 +309,11 @@
     - Airphase+44.61 44.91 45.22 45.77 45.81 44.27 44.56 45.22
   - Boss should be in target or focus for that event to appear on landing. Thats why we use Sync to recieve info from other dbm users
 
-- [ ] **timerUnchainedMagic**: SPELL_CAST_SUCCESS 69762
-  - pull+v10.5-12.5, SindragosaLanded+v12.5-13.9, cd=v31.5-35
-    - need keep arg ? it can be delayed by other casts
+- [x] **timerUnchainedMagic**: SPELL_CAST_SUCCESS 69762
+  - pull+v10.5-12.5, SindragosaLanded+v12.5-13.9, cd=v30.0-35.0
+    - it can be delayed by other casts
     - 25nm pull:12.49, 34.98, Stage1:13.80, 32.07, Stage1:12.60, 32.46
-
+    - 25hc pull:10.84, 30.09, Stage1:13.14, 32.08, Stage1:14.73, 33.74
 
 - [x] **timerNextFrostBreath**: SPELL_CAST_START 69649, 71056, 71057, 71058 or 73061, 73062, 73063, 73064
   - varCD=20-25
@@ -322,10 +327,11 @@
     - it can be delayed by other casts
 
 - [ ] **timerNextBlisteringCold**: SPELL_CAST_START 70123, 71047, 71048, 71049
-  - pull+v33.5-36.5, SindragosaLanded+v37-40, Phase2+v35-36.5 ? cd=v66-67.5 ?
-    - it can be delayed by delayed IcyGrip
+  - pull+v33.5-36.5, SindragosaLanded+v36-40, Phase2+v35-36.5 ? cd=v66-67.5 ?
+    - it can be delayed by delayed IcyGrip be FrostBreath cast
     - -1.5 cuz IcyGrip ~1.5s before BlisteringCold cast start
-    - 25nm pull:35.42, Stage1:39.78, Stage1:39.98    
+    - 25nm pull:35.42, Stage1:39.78, Stage1:39.98  
+    - 25hc pull:34.94, Stage1:38.91, Stage1:36.80
 
 - [x] **timerTailSmash**: SPELL_CAST_START 71077
   - pull+20, SindragosaLanded+20 ? cd=29
