@@ -1,16 +1,26 @@
 ## Northrend Beasts
 
+- **timerNextBoss** 182
+  - 25hc Gormok +182.79|182.74=Dreadscale +0.40|0.39=Acidmaw
+
 ## Stage One: Gormok the Impaler
 
-  - [x] **Stomp**: SPELL_CAST_START pull+15 ? cd=20
-    - pull:14.54
-    - cd 20.06, 20.08
-  - [ ] **Impale**: SPELL_AURA_APPLIED + _DOSE pull+8 ? cd=8 ?
-    - pull:17.81
-    - cd 9.63, 8.40, 8.62, 8.51
-  - [ ] **RisingAnger**: SPELL_AURA_APPLIED pull+25 ? cd=17.5 ?
-    - pull:25.13
-    - cd 17.15 |
+- [x] **timerNextStomp**: SPELL_CAST_START 66330, 67647, 67648, 67649
+  - pull+14.5, cd=20
+    - 25hc pull:14.53, 20.07, 20.03, 20.08, 20.09, 20.07, 20.04, 20.03
+    - 25hc pull:14.48, 20.05, 20.04, 20.03, 20.01, 20.10, 20.06, 20.08
+- [x] **timerImpaleCD**: SPELL_AURA_APPLIED + _DOSE 67477, 66331, 67478, 67479
+  - pull+v16.0-17.9, cd=v7.0-13.0
+    - pull:17.81 
+    - 25hc pull:17.29, 9.26, 8.09, 8.10, 9.31, 8.48, 9.38, 8.38, 9.70, 9.86
+    - 25hc pull:17.62, 9.90, 9.75, 9.41, 9.72, 8.57, 10.28, 8.34, 9.05, 9.00
+    - 25hc pull:16.02, 9.67, 9.36, 12.93, 7.10, 8.05, 8.70, 9.10, 8.75, 9.18
+- [ ] **timerRisingAnger**: SPELL_AURA_APPLIED + _DOSE 66636
+  - pull v18.2-25 ? cd v17.1-29.2 ? --need more logs
+    - 25hc pull:18.23 pull:46.16 pull:65.18 pull:93.56
+      - pull:18.23, cd = 27.93, 19.02, 28.38
+    - 25hc pull:18.79 pull:47.97 pull:66.97 pull:90.80
+      - pull:18.79, cd = 29.18, 19, 23.83
 
 ## Stage Two: Acidmaw (left) & Dreadscale (right)
 
