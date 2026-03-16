@@ -346,81 +346,77 @@
 
 ## Lich King
 
-- [ ] **Infest**: SPELL_CAST_START pull+5, phase2+17, cd="v21-24"
-    - pull 5.04 5.06
-    - phase2 17.45 17.55
-    - cd 23.89, 21.66 21.41, 22.59, 24.58, 23.81, 22.64, 21.63, 22.09
+- [x] **timerInfestCD**: SPELL_CAST_START 70541, 73779, 73780, 73781
+  - pull+5, phase2+17.4, cd=v21.1-24.6
+    - 25hc pull:5.09, 22.23, 22.26, 24.20, 21.31, 23.47, 22.56, Stage2:17.49, 22.71, 21.82, 23.39, 23.57, 21.81, 23.61, 21.84, 21.79, 23.74, 23.31, 22.75, 22.67, 21.15, 21.67, 23.08
 
-- [x] **DrudgeGhouls**: SPELL_CAST_START 70358 pull+10, cd=30
-    - pull:10.58 10.02
-    - cd 30.03, 30.06, 29.98, 30.08, 30.08, 30.02, 30.02, 30.06   
+- [x] **timerDrudgeGhouls**: SPELL_CAST_START 70358 
+  - pull+10, cd=30
+    - 25hc pull:10.07, 30.06, 30.07, 30.06, 30.09
 
-- [x] **Trap**: SPELL_CAST_START pull+15, cd=15
+- [ ] **timerShamblingHorror**: SPELL_SUMMON 70372
+  - pull+20, cd=60
+	  - 25hc pull:21.02, 60.06, 60.03
+  - **timerEnrageCD**: SPELL_CAST_START 72143, 72146, 72147, 72148
+    - summon+19 ? cd=d20 ?
+    - how tf is that works ?
+      - pull:40.04, 21.21, 21.47, 22.54, 22.75
+
+- [x] **timerTrapCD**: SPELL_CAST_START 73539
+  - pull+15, cd=15
     - pull:15.08
     - cd 16.03, 15.08, 15.09, 16.81, 15.02
       - cd var timer "v15-17" or nah ?
 
-- [ ] **ShamblingHorror**: SPELL_SUMMON pull+20, cd=60
-    - [x] pull+21.05
-    - [x] cd 60.11, 60.05, 60.05, 60.08
-    - Enrage/aoe timers ?
-
-- [ ] **NecroticPlague**: SPELL_CAST_SUCCESS pull+30, cd=30
+- [ ] **timerNecroticPlagueCD**: SPELL_CAST_SUCCESS 70337, 73912, 73913, 73914
+  - pull+30, cd=30
     - 25hc pull+31.02 | 25 nm pull:30.09
       - check if normal and heroic have different pull timers
     - cd 30.08, 30.02, 32.02, 30.05, 30.08, 30.03, 30.08
 
-- [x] **RagingSpirit**: SPELL_CAST_SUCCESS 69200 phase1.5+3, phase1.5cd=22, phase2.5+5, phase2.5cd=17
-    - phase1.5 3.14 3.03
-    - phase2.5 4.91 4.99
-    - cd phase1.5 22.02, 22.12 22.02, 22.14
-    - cd phase2.5 17.06, 17.10, 17.03 17.17, 17.03, 17.02  
+- [x] **timerRagingSpiritCD**: SPELL_CAST_SUCCESS 69200
+  - phase1.5+3, phase1.5cd=22, phase2.5+5, phase2.5cd=17
+    - 25hc Stage1.5: 3.16, 22.02, 22.04, Stage2.5: 4.94, 17.08, 17.10, 17.08
 
-- [ ] **SoulShriek**: SPELL_CAST_START > RagingSpirit+"v21-23.5", cd=12
+- [ ] **timerSoulShriekCD**: SPELL_CAST_START 69242, 73800, 73801, 73802
+  - RagingSpirit+"v21-23.5", cd=12
     - after RagingSpirit spell_cast_success 21.41 23.44 21.66; 22.28 22.48 21.98
     - cd 12.24
     - no idea how it behaves after phase3 frostmourne room
+    - [ ] add timers on nameplate events
 
-- [ ] **Soulreaper**: SPELL_CAST_SUCCESS phase2+32, phase3=37.5, leftFrostmourne+12.4, cd=34 ?
-    - phase2+31.46 31.67
-    - phase3+37.89 -25nm
-    - leftFrostmoure 12.71 | 12.44
-    - cd phase2 34.25, 34.18, cd phase3/leftFrostmourne 36.27
-      - need keep arg ? var timer ? different cd on p2/p3 ? what ?
-    - 10hc logs where ?
+- [x] **timerSoulreaperCD**: SPELL_CAST_SUCCESS 69409, 73797, 73798, 73799
+  - phase2+31.5, phase3=37.5, leftFrostmourne+v10.5-18, cd=v33.6-38.6
+    - leftFrostmoure timer has big variance bcz SoulReaper has his own ~5s variance + can it be delayed by VileSpirit cast ~+5.5
+    - 25hc Stage2:31.44, 35.07, 33.80, 33.75, 37.51, 36.85, 34.73, 33.63, 34.24, 34.68, Left Frostmourne:18.00, 35.17, Left Frostmourne:10.53, 38.62
 
-- [ ] **Defile**: SPELL_CAST_START phase2+37, phase3+32 ? leftFrostmourne+1.4, cd=32 ?
-    - phase2+36.96 37.02
-    - phase3 32.97 -25nm
-    - leftFrostmourne+1.40 1.39
-    - cd phase2 32.83, 34.99 | cd leftFrostmourne 35.03 | 33.99
-      - make var timer "v32-35" ?
-    - 10hc logs where
+- [ ] **timerDefileCD**: SPELL_CAST_START 72762
+  - phase2+37, phase3+32 ? leftFrostmourne+1.4, cd=v32.1-35.0
+    - 25hc Stage2:36.94, 32.53, 33.61, 33.01, 33.45, 32.15, 34.42, 33.75, 34.55, 32.66, Left Frostmourne:1.49, 34.53, Left Frostmourne:1.42, 33.23, Left Frostmourne:1.40
     
-- [ ] **SummonValkyr**: SPELL_SUMMON phase2+16.50, cd=48.5
-    - Stage2+15.44, cd = 47.60, 48.24
-    - phase2+16.58
-    - cd 49.5 between 1st valks in a pack, but 1 sometimes missing, soo... cd = 48.5 +keep ?
-    - missing UNIT_SPELLCAST_SUCCEEDED, using SPELL_SUMMON
-    - sometimes missing first phase2 SPELL_SUMMON event
-    - use CHAT_MSG_MONSTER_YELL instead of SPELL_SUMMON
-      - ruRU "Валь'кира, твой господин зовет!"
-      - enUS "Val'kyr, your master calls!"
-      - phase2+15.52 | 15.44 | 15.57 | 15.44 | 15.56
-      - cd = 48.25 | 47.60, 48.24 | 25nm 49.41
-      - 25nm Stage2:15.56, 48.43, 50.01
+- [ ] **timerSummonValkyr**: CHAT_MSG_MONSTER_YELL + SPELL_SUMMON 69037
+  - phase2+15.5, cd=v45.5-50.0
+  - missing UNIT_SPELLCAST_SUCCEEDED
+  - sometimes missing first phase2 SPELL_SUMMON event
+  - [x] use CHAT_MSG_MONSTER_YELL for timer, and SPELL_SUMMON for icons
+    - ruRU "Валь'кира, твой господин зовет!"
+    - enUS "Val'kyr, your master calls!"
+    - 25nm Stage2:15.56, 48.43, 50.01
+    - 25hc Stage2:15.46, 50.04, 45.54, 49.26, 49.15, 45.71, 47.63, 48.80
 
-- [x] **VileSpirit**: SPELL_CAST_START phase3 ? leftFrostmourne+12, cd=30.5
-    - phase3+47.17 -25nm ??? HUH ?
-      - is it real cd or thats because someone died in HarvestSoul ?
-    - leftFrostmourne+ 12.73 | 12.56
-    - cd 30.71 30.99
+- [x] **timerVileSpirit**: SPELL_CAST_START 70498
+  - phase3+17 ? leftFrostmourne+12, cd=30.5
     - 10hc/25nm logs where
+    - 25hc Left Frostmourne:12.49, 31.08, Left Frostmourne:12.56, 31.04, Left Frostmourne:12.41
 
-- [ ] **HarvestSoul**: SPELL_CAST_SUCCESS phase3+11, cd=75 ?
+- [ ] **timerHarvestSoulCD**: SPELL_CAST_SUCCESS 68980, 74325, 74326, 74327
+  - phase3+11, cd=75 ?
     - phase3+11.09
     - cd ?
 
-- [x] **HarvestSoul(Heroic)**: SPELL_CAST_SUCCESS phase3+11, leftFrostmourne+56
-    - phase3+11.17
-    - leftFrostmourne 56.47
+- [x] **timerHarvestSoulCD(Heroic)**: SPELL_CAST_SUCCESS 73654, 74295, 74296, 74297
+  - phase3+11, leftFrostmourne+56.5
+		- 25hc Stage3:11.11, Left Frostmourne:56.53, Left Frostmourne:56.61
+
+- **IceSphere**
+  - [ ] add warning on nameplate events
