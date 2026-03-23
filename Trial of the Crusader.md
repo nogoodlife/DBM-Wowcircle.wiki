@@ -10,17 +10,16 @@
     - 25hc pull:14.53, 20.07, 20.03, 20.08, 20.09, 20.07, 20.04, 20.03
     - 25hc pull:14.48, 20.05, 20.04, 20.03, 20.01, 20.10, 20.06, 20.08
 - [x] **timerImpaleCD**: SPELL_AURA_APPLIED + _DOSE 67477, 66331, 67478, 67479
-  - pull+v16.0-17.9, cd=v7.0-13.0
+  - pull+v16.0-18.5, cd=v8.0-10.0
     - pull:17.81 
     - 25hc pull:17.29, 9.26, 8.09, 8.10, 9.31, 8.48, 9.38, 8.38, 9.70, 9.86
-    - 25hc pull:17.62, 9.90, 9.75, 9.41, 9.72, 8.57, 10.28, 8.34, 9.05, 9.00
-    - 25hc pull:16.02, 9.67, 9.36, 12.93, 7.10, 8.05, 8.70, 9.10, 8.75, 9.18
-- [ ] **timerRisingAnger**: SPELL_AURA_APPLIED + _DOSE 66636
-  - pull v18.2-25 ? cd v17.1-29.2 ? --need more logs
-    - 25hc pull:18.23 pull:46.16 pull:65.18 pull:93.56
-      - pull:18.23, cd = 27.93, 19.02, 28.38
-    - 25hc pull:18.79 pull:47.97 pull:66.97 pull:90.80
-      - pull:18.79, cd = 29.18, 19, 23.83
+    - 25hc pull:18.35, 9.18, 8.66, 8.98, 8.31, 8.34, 9.91, 9.80, 9.33, 9.19, 9.76
+- [x] **timerRisingAnger**: SPELL_AURA_APPLIED + _DOSE 66636
+  - pull v18.2-30 ? cd v15-30
+    - 25hc pull:18.79, cd = 29.18, 19, 23.83
+    - 25hc pull:24.95, cd = 15.37, 15.33, 17.9
+    - 25hc pull:29.40, cd = 19.87, 16.69, 23.41
+  - need more logs
 
 ## Stage Two: Acidmaw (left) & Dreadscale (right)
 
@@ -59,7 +58,14 @@
 
 ## Stage Three: Icehowl
 
-  - [ ] **Breath**: SPELL_CAST_SUCCESS phase3+14.5 ? cd ? Frothing Rage + ?
+- [ ] **timerBreathCD**: SPELL_CAST_SUCCESS 66689, 67650, 67651, 67652
+  - phase3+14.5 ? cd ? Frothing Rage + ?
     -phase3+14.65
+
+Stage3 : 20.01, Massive Crash start/11.21, Staggered/11.30, 21.05, Massive Crash start/19.65, 35.48, Massive Crash start/17.18, Staggered/11.32, 21.41
+
+"Кипящая ярость-67659
+Stage 3/0.58, Massive Crash start/31.22, Staggered/11.30, Massive Crash start/40.70, 11.01, Massive Crash start/41.65, Staggered/11.32
+
   - [ ] **Crash**: UNIT_SPELLCAST_START phase3+31.7 ?
     - phase3+31.72 ?
