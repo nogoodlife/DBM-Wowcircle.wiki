@@ -15,57 +15,71 @@
     - 25hc pull:17.29, 9.26, 8.09, 8.10, 9.31, 8.48, 9.38, 8.38, 9.70, 9.86
     - 25hc pull:18.35, 9.18, 8.66, 8.98, 8.31, 8.34, 9.91, 9.80, 9.33, 9.19, 9.76
 - [x] **timerRisingAnger**: SPELL_AURA_APPLIED + _DOSE 66636
-  - pull v18.2-30 ? cd v15-30
-    - 25hc pull:18.79, cd = 29.18, 19, 23.83
+  - pull v15-30, cd v15-30
+    - 25hc pull:17.56, cd = 29.18, 19, 23.83
     - 25hc pull:24.95, cd = 15.37, 15.33, 17.9
     - 25hc pull:29.40, cd = 19.87, 16.69, 23.41
-  - need more logs
 
 ## Stage Two: Acidmaw (left) & Dreadscale (right)
 
-  - [ ] **Submerge**: UNIT_SPELLCAST_SUCCEEDED
-    - ofcource no events at all, because why no ? ...
-    - add shedule for submerge acidmaw/dreadscale
-  - [ ] **Emerge**: UNIT_SPELLCAST_SUCCEEDED
-    - event exists only for Acidmaw or what ? maybe Dreadscale died ? need logs
-    - "Появление-npc:35144-262 = pull:73.21/[Stage 1/0.00, Stage 1.5/57.13, Stage 2/13.56] 2.52/16.08/73.21, 50.74"
-  - [ ] **AcidicSpew**
-  - [ ] **MoltenSpew**
-  - [ ] **Sweep**: SPELL_CAST_START phase2+16.3, emerge_acidmaw+22 ? emerge_dreadscale+14.8 ? cd=16.5 ?
-    - phase2+16.38
-    - cd 17.04
-    - emerge acidmaw
-    - emerge dreadscale
-    - "Сбивание-67646-npc:35144-262 = pull:87.07/[Stage 1/0.00, Stage 1.5/57.13, Stage 2/13.56] 16.38/29.94/87.07, 1.60, 15.44, 1.58"
-  - [ ] **ParalyticSpray**: SPELL_CAST_START phase2+8 ? emerge_acidmaw+16.7 ?? cd=6 ?
-    - phase2+8.32
-    - emerge acidmaw
-    - cd 11.23, 6.88, 11.27, 6.30 |
-    - "Парализующие брызги-67617-npc:35144-262 = pull:79.01/[Stage 1/0.00, Stage 1.5/57.13, Stage 2/13.56] 8.32/21.88/79.01, 11.23, 6.88, 11.27, 6.30"
-  - [ ] **BurningSpray**: SPELL_CAST_START 
-  - [ ] **ParalyticBite**
-  - [ ] **BurningBite**: SPELL_CAST_SUCCESS phase2+14, emerge_dreadscale+14.2 ? cd=15 ?
-    - phase2+13.97
-    - emerge dreadscale
-    - cd
-    - "Обжигающий укус-67626-npc:34799-260 = pull:84.66/[Stage 1/0.00, Stage 1.5/57.13, Stage 2/13.56] 13.97/27.53/84.66",
-  - [ ] **SlimePool**: SPELL_CAST_SUCCESS phase2+13, emerge_acidmaw/_dreadscale+12 ? cd=12
-    - Dreadscale phase2+13.06
-    - Dreadscale cd 12.01, 12.11
-    - emerge acidmaw
-    - emerge dreadscale
-    - "Лужа жижи-67643-npc:34799-260 = pull:83.75/[Stage 1/0.00, Stage 1.5/57.13, Stage 2/13.56] 13.06/26.62/83.74, 12.01, 12.11
+### Acidmaw 35144
+  - **Submerge** sheduled
+    - no events at all
+    - 25hc Emerge +42.0-42.95
+  - **Emerge**: UNIT_SPELLCAST_SUCCEEDED GetSpellInfo(66947)
+    - INSTANCE_ENCOUNTER_ENGAGE_UNIT Acidmaw=nil +8.10-8.12
+  - Stationary mode (AcidmawMobile = false)
+    - **timerSweepCD** SPELL_CAST_START 66794, 67644, 67645, 67646
+      - Emerge + 13.4 | 13.43 | 13.41
+      - cd = 16.46 ? 16.03 16.01
+    - [ ] **timerParalyticSprayCD** SPELL_CAST_START 66901, 67615, 67616, 67617
+      - Emerge1 +5.58 | 5.59, cd = 10.87, 6.71, 10.86, 6.70 | 10.85, 6.69, 10.89, 6.67
+      - Emerge3 +14.94 | 14.91, cd = 17.18 | 17.13
+      - Emerge5 +14.91, cd = 17.14
+      - WTFF?? need real logs
+  - AcidmawMobile = true
+    - [x] **timerParalyticBiteCD** SPELL_CAST_SUCCESS 66824, 67612, 67613, 67614
+      - Emerge2 +11.97, cd = 15.01
+      - Emerge4 +11.97, cd = 15.03
+    - [x] **timerSlimePoolCD** SPELL_CAST_SUCCESS 67641, 66883, 67642, 67643
+      - Emerge2 +9.02, cd = 12.08, 12.06
+      - Emerge4 +9.05, cd = 12.06, 12.08
+    - [ ] **timerAcidicSpewCD** SPELL_CAST_START 66818
+      - need real logs
+
+### Dreadscale 34799
+  - **Submerge** sheduled
+    - no events at all
+    - 25hc INSTANCE_ENCOUNTER_ENGAGE_UNIT=Dreadscale +44.49, Emerge +42.1-42.6
+  - **Emerge**: UNIT_SPELLCAST_SUCCEEDED GetSpellInfo(66947)
+    - INSTANCE_ENCOUNTER_ENGAGE_UNIT=nil +8.09-8.13
+  - start DreadscaleMobile = true
+    - [x] **timerSlimePoolCD** SPELL_CAST_SUCCESS 67641, 66883, 67642, 67643
+      - stage2 + 13.40, cd = 12.09, 12.08
+      - emerge + 9.04, cd = 12.50, 12.10
+      - emerge + 9.03, cd = 12.55, 12.08
+    - **timerMoltenSpewCD** SPELL_CAST_START 66821
+      - Stage2: 9.44, cd= 21.03
+      - Emerge +17.99, cd = 21.02
+      - Emerge +18.04, cd = 21.00
+    - **timerBurningBiteCD** SPELL_CAST_SUCCESS 66879, 67624, 67625, 67626
+      - Stage2: 14.41, cd= 15.05
+      - Emerge + 12.01, cd = 15.02
+      - Emerge + 11.97, cd = 14.99
+  - DreadscaleMobile = false
+    - **timerBurningSprayCD** SPELL_CAST_START 66902, 67627, 67628, 67629
+      - Emerge +14.92, cd = 17.14
+      - Emerge +14.92, cd = 17.16
+    - **timerSweepCD** SPELL_CAST_START 66794, 67644, 67645, 67646
+      - Emerge +13.39, cd = 16.02
+      - Emerge +13.39, cd = 16.05
 
 ## Stage Three: Icehowl
 
 - [ ] **timerBreathCD**: SPELL_CAST_SUCCESS 66689, 67650, 67651, 67652
   - phase3+14.5 ? cd ? Frothing Rage + ?
-    -phase3+14.65
 
-Stage3 : 20.01, Massive Crash start/11.21, Staggered/11.30, 21.05, Massive Crash start/19.65, 35.48, Massive Crash start/17.18, Staggered/11.32, 21.41
+- [ ] **timerNextCrash**: UNIT_SPELLCAST_START GetSpellInfo(66683)
+  - phase3+31.7, cd ?
 
-"Кипящая ярость-67659
-Stage 3/0.58, Massive Crash start/31.22, Staggered/11.30, Massive Crash start/40.70, 11.01, Massive Crash start/41.65, Staggered/11.32
-
-  - [ ] **Crash**: UNIT_SPELLCAST_START phase3+31.7 ?
-    - phase3+31.72 ?
+- [ ] add **FerociousButt** timer for SPELL_CAST_SUCCESS 66770 67654 67655 67656 ?
