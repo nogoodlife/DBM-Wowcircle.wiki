@@ -1,14 +1,14 @@
 ## Baltharus
 
-- [ ] make SplitSoon specWarning, and RepellingWave - smoll warning
-
-- [ ] **BladeTempest**: SPELL_AURA_APPLIED pull+17 ? cd=28 ?
-  - pull+16.70 16.62 16.67
-  - cd 28.45, 26.96, 27.01, 28.50 27.04, 28.46 25.53
+- [ ] **timerBladeTempest**: SPELL_AURA_APPLIED 75125
+  - [x] pull+16.5, cd=dv24.0-29.0
+    - 25hc pull:16.58, 25.57, 26.98, 25.57
+    - 25hc pull:16.55, 25.58, 24.09, 25.58, 25.56, 28.92, 25.60
   - no boss2/boss3 frames on circle so no start timer for new boss copy ?
-  
-## Saviana
+    - how we can find clones guids ? on name_plate_add_unit with awesome or what ?
+  - added NewSpecialWarningSoon and NewCastAnnounce
 
+## Saviana
 
 - [ ] **Conflag**: pull+27.5, cd=50 ?
   - conflag UNIT_SPELLCAST_SUCCEEDED pull+28.54 28.62
