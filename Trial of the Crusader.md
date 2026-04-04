@@ -5,6 +5,9 @@
 
 ## Stage One: Gormok the Impaler
 
+- **timerCombatStart** CHAT_MSG_MONSTER_YELL CombatStart 51.2
+- **timerEngage** timerCombatStart+11.4
+  - [ ] set timer alongside with timerCombatStart ?
 - [x] **timerNextStomp**: SPELL_CAST_START 66330, 67647, 67648, 67649
   - pull+14.5, cd=20
     - 25hc pull:14.53, 20.07, 20.03, 20.08, 20.09, 20.07, 20.04, 20.03
@@ -21,6 +24,8 @@
     - 25hc pull:29.40, cd = 19.87, 16.69, 23.41
 
 ## Stage Two: Acidmaw (left) & Dreadscale (right)
+- [ ] add green(5)/pink(3) colors for acidmaw/dreadscale abilities by default
+- red ? for sweep and slimepool
 
 ### Acidmaw 35144
   - **Submerge** sheduled
@@ -45,7 +50,8 @@
       - Emerge2 +9.02, cd = 12.08, 12.06
       - Emerge4 +9.05, cd = 12.06, 12.08
     - [ ] **timerAcidicSpewCD** SPELL_CAST_START 66818
-      - need real logs
+      - Emerge+15.9 ??? cd = 21 ???
+      - need real transcriptor logs
 
 ### Dreadscale 34799
   - **Submerge** sheduled
@@ -78,8 +84,68 @@
 
 - [ ] **timerBreathCD**: SPELL_CAST_SUCCESS 66689, 67650, 67651, 67652
   - phase3+14.5 ? cd ? Frothing Rage + ?
-
-- [ ] **timerNextCrash**: UNIT_SPELLCAST_START GetSpellInfo(66683)
-  - phase3+31.7, cd ?
-
+    - 25hc Stage3: 24.07, Massive Crash start/5.70, Staggered/11.38, 19.50/30.88/36.59
+- [ ] **timerNextCrash**: UNIT_SPELLCAST_START GetSpellInfo(66683) Могучее сокрушение
+  - phase3+30 ? cd=54.1 ?
+    - 25hc Stage3:29.77, Massive Crash start/0.00, Staggered/11.38, 42.75/54.13
+  - warning attached to CHAT_MSG_RAID_BOSS_EMOTE L.Charge
+    - and there is no such event sometimes... CIRCLE WTF???
+    - maybe check UnitName("boss1target") on SPELL_AURA_REMOVED 67662 stun removal?
+      - not really, cuz it can be removed by trinkets, bubble, death, etc ?
+      - [ ] add sync ? like bpc valaran empowered flame
 - [ ] add **FerociousButt** timer for SPELL_CAST_SUCCESS 66770 67654 67655 67656 ?
+  - 25hc Stage3:17.77, Massive Crash start/12.00, Staggered/11.38, 17.91/29.29/41.29
+
+## Jaraxxus
+
+- **timerNetherPowerCD** SPELL_CAST_SUCCESS 67009
+  - pull+15, cd = 42 ?
+  - [ ] pull+v15-18, cd=v42.0-46.2, add NewNextTimer timerprototype, varnext timer/options localization, etc
+  - or do i care about that stuff ? just make it VarCD timer ?
+  - [ ] find real SPELL_CAST_SUCCESS spellids
+    - [ ] 10nm
+    - [ ] 10hc
+    - [ ] 25nm
+    - 25hc 67009 pull:15.04, 45.50, 42.02, 44.06
+    - 25hc 67009 pull:18.04, 46.15, 42.03, 43.40, 42.04, 42.01
+- **timerFlameCD** SPELL_CAST_SUCCESS 66197, 68123, 68124, 68125
+  - need more logs from actual raids
+  - 25hc pull:33.19, 34.31
+  - SPELL_AURA_APPLIED
+    - 66197, 68123, 68124, 68125 - 2s trigger debuff
+    - 66199, 68126, 68127, 68128 - debuff that spawns actual flame aoe
+- **timerFleshCD** SPELL_CAST_SUCCESS 67051, 67050, 67049, 66237
+  - pull+24 ? cd=30 ?
+    - 25hc pull:28.60, 22.21, 26.79
+    - 25hc pull:24.43, 29.92
+- [x] **timerPortalCD** SPELL_CAST_SUCCESS 66269, 67898, 67899, 67900
+  - pull+20, cd=120
+    - 25hc pull:20.30
+    - 25hc pull:21.29, 120.07, 120.10
+- [x] **timerVolcanoCD** SPELL_CAST_SUCCESS 67901, 67902, 67903, 66258
+  - pull+79.9, cd=120
+    - 25hc pull:79.91
+    - 25hc pull:79.94, 120.00, 120.01
+- [ ] **timerFelLightning** SPELL_CAST_SUCCESS 66528, 67029, 67030, 67031
+  - pull+v10-14 ? cd=v12-17.1 ?
+  - add 67888 ?
+  - wtf with this timer?
+    - 25hc pull:10.12, 14.16, 14.25, 17.09, 14.82, 14.11
+    - 25hc pull:13.57, 15.13, 14.39, 16.13, 15.93, 11.98
+
+## Champions
+
+- bruh... no.
+
+## Twins
+
+- timerSpecial 45 ?
+
+## Anub'arak
+
+- **timerSubmerge**
+- **timerEmerge**
+- **timerAdds**
+- **timerShadowStrike**
+- **timerFreezingSlash**
+- **timerPCold**

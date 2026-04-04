@@ -4,8 +4,8 @@ hi
 (1timer, 2spellId/timerText?, 3spellId/icon?, 4optionDefault?, 5optionName, 6colorType, 7texture, 8inlineIcon, 9keep, 10countdownVoice?, 11countdownMax, ...)  
 - colorType: 0?, 1=Add(blue), 2=AOE(red), 3=Target(pink), 4=Interrupt, 5=Role(green), 6=Phase, 7=Important(yellow) ?
 
-NewTimer 
-NewNextTimer   
+NewTimer  
+NewNextTimer | Отсчёт времени до следующего $spell:%s (%ss)  
 NewCDTimer  
 NewVarTimer  
 NewCDCountTimer | Отсчёт времени (со счётчиком) до восстановления $spell:%s (%ss)
@@ -34,3 +34,13 @@ NewSpecialWarningPreWarn | Спецпредупреждение за 5 сек. �
 #### ScanForMobs
 (1scanId, 2iconSetMethod, 3mobIcon, 4maxIcon, 5scanTable, 6scanningTime, 7optionName, 8allowFriendly, 9skipMarked, 10allAllowed, 11wipeGUID)
 - self:ScanForMobs(38454, 2, self.vb.kineticIcon, 5, nil, 12, "SetIconOnKineticBomb", false, nil, true)
+
+### 
+IsMeleeDps  
+IsMelee  
+IsRanged  
+IsSpellCaster  
+IsMagicDispeller  
+IsTank  
+IsDps
+IsHealer
