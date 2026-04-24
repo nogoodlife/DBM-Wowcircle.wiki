@@ -2,36 +2,79 @@
 
 ## Lord Marrowgar
 
-- [x] **timerBoneSpike**: SPELL_CAST_START 69057, 70826, 72088, 72089; 73144, 73145
-  - pull+15, cd=18; 25nm > Bone Storm removed+15
-    - [x] 25hc pause timerBoneSpike on Whirlwind 69076 SPELL_CAST_START and resume on Whirlwind 69076 SPELL_AURA_APPLIED
-    - 25nm pull:15.01, 18.07, Bone Storm removed:15.01, 18.08, 18.05, Bone Storm removed:15.10, 18.09, 18.06
+### Announces
+[x] preWarnWhirlwind: 5s prewarn  
+[x] warnBoneSpike: cast start warn  
+[x] warnImpale: NewTargetNoFilterAnnounce  
 
-- [x] **timerWhirlwindCD**: SPELL_CAST_START 69076
-  - pull+45, cd=90
-    - 25nm pull:45.06, Bone Storm applied/3.04, Bone Storm removed/30.02, 57.34/87.36/90.39, Bone Storm applied/3.06, Bone Storm removed/30.15, 57.45/87.59/90.65,
+### Warnings
+[x] specWarnColdflame: damage + antispam  
+[x] specWarnWhirlwind: SPELL_AURA_APPLIED bonestorm  
+
+### Timers
+
+**berserkTimer**: 600  
+[x] **timerBoneSpike**: SPELL_CAST_START 69057, 70826, 72088, 72089; 73144, 73145  
+pull+15, cd=18  
+25nm: > Bone Storm removed+15  
+25hc: pause timerBoneSpike on Whirlwind 69076 SPELL_CAST_START and resume on Whirlwind 69076 SPELL_AURA_APPLIED
+  - 25nm pull:15.01, 18.07, Bone Storm removed:15.01, 18.08, 18.05, Bone Storm removed:15.10, 18.09, 18.06  
+
+[x] **timerWhirlwindCD**: SPELL_CAST_START 69076
+pull+45, cd=90  
+  - 25nm pull:45.06, Bone Storm applied/3.04, Bone Storm removed/30.02, 57.34/87.36/90.39, Bone Storm applied/3.06, Bone Storm removed/30.15, 57.45/87.59/90.65
+
+[x] **timerWhirlwind**: duration timer  
+[x] **timerBoneSpikeUp**: cast timer  
+[x] **timerBoned**: 8s achievement timer  
+add achievement failed conditions ?
+
 
 ## Lady Deathwhisper
 
-- [x] **Adds**: pull+9, cd=45 always, no restart on phase2
-    - check adds cd on normals ?
-      - no adds on p2 on 25nm or what?
+### Announces
+[x] warnAddsSoon: 5s prewarn  
+warnReanimating  
+[x] warnDarkTransformation: DeformedFanatic +mark  
+warnDarkEmpowerment  
+[x] warnDominateMind: NewTargetNoFilterAnnounce  
+warnSummonSpirit  
+[x] warnPhase2  
+warnTouchInsignificance  
 
-- [x] **timerDominateMindCD**: SPELL_CAST_SUCCESS 71289
-  - pull+30, cd=40
-    - pull:31.66 | 29.90
-    - cd 40.06, 40.17, 40.03 | 40.01 40.01
-      - always same cd, no restart on phase2
-    - [ ] add 3s prewarning when people should use their fears, ams, etc. ?
-      - [x] make it NewCDCountTimer by default
-      - check remove buffs list, its clearly missing some spells?
+### Warnings
+[x] specWarnVampricMight: dispell magic from add  
+[x] specWarnDarkMartyrdom: run from explosion cast start  
+[x] specWarnDeathDecay: gtfo warn +watchfeet  
+[x] specWarnCurseTorpor: warn +stopcast  
+specWarnTouchInsignificance  
+specWarnFrostbolt  
+[x] specWarnVengefulShade: warn when you explode spirit +failed  
+[x] specWarnVengefulShadeOnYou: NewSpecialWarningRun +runaway   
 
-- [ ] **timerTouchInsignificanceCD**: SPELL_CAST_SUCCESS 71204
-  - phase2+6, cd=6
-    - 25nm Stage2:8.16, 10.35, 8.42, 6.39, 8.34, 6.70, 7.74, 8.50, 6.27, 8.32, 10.54, 8.21, 8.41, 8.33, 8.43, 8.84, 7.63, 6.50, 8.30
-      - varTimer v6.3-10.6 ?
 
-- [ ] **timerSummonSpiritCD**: SPELL_SUMMON 71426
+### Timers
+
+[x] **berserkTimer**: 600  
+[x] **Adds**:  
+pull+9, cd=45 always, no restart on phase2
+  - no adds on p2 on 25nm or what?
+
+[x] **timerDominateMindCD**: SPELL_CAST_SUCCESS 71289  
+pull+30, cd=40
+  - pull:31.66 | 29.90
+  - cd 40.06, 40.17, 40.03 | 40.01 40.01
+    - always same cd, no restart on phase2
+  - [ ] add 3s prewarning when people should use their fears, ams, etc. ?
+    - [x] make it NewCDCountTimer by default
+    - check remove buffs list, its clearly missing some spells?
+
+[ ] **timerTouchInsignificanceCD**: SPELL_CAST_SUCCESS 71204  
+phase2+6, cd=6
+  - 25nm Stage2:8.16, 10.35, 8.42, 6.39, 8.34, 6.70, 7.74, 8.50, 6.27, 8.32, 10.54, 8.21, 8.41, 8.33, 8.43, 8.84, 7.63, 6.50, 8.30
+    - varTimer v6.3-10.6 ?
+
+[ ] **timerSummonSpiritCD**: SPELL_SUMMON 71426
   - sometimes missing SPELL_SUMMON events ...
   - phase2+12, cd=v12.7-16.9 ?
   - [x] return to UNIT_SPELLCAST_SUCCEEDED
@@ -44,59 +87,57 @@
       - stage2:12.20, 16.86, 14.03, 14.91, 14.64, 14.72, 16.50, 13.52, 15.66, 13.88, 14.89, 12.91
     - check what spell name in 10nm/10hc ?
 
-- [x] **timerFrostboltVolleyCD**: SPELL_CAST_SUCCESS 72905, 72906, 72907, 72908
-  - phase2+20, cd=20
-    - phase2+20.08 | 20.06
-    - cd 20.00 | 20.11, 20.02, 20.04
+[x] **timerFrostboltVolleyCD**: SPELL_CAST_SUCCESS 72905, 72906, 72907, 72908
+phase2+20, cd=20
+  - phase2+20.08 | 20.06
+  - cd 20.00 | 20.11, 20.02, 20.04
 
-- [x] **Frostbolt**
+[x] **Frostbolt**
   - [x] added filter specWarnFrostbolt when interrupt on cd
   - [ ] add filter for players without interrupts - dbm-core.lua/CheckInterruptFilter
     - [x] full ignore for PRIEST, WARLOCK, PALADIN, DRUID for now
 
 ## Gunship Battle
 
-- [x] **Adds**: pull+12, cd = 60 ?
-
-- [x] **BelowZero**: pull+39(Alliance)/+37(Horde) ? < it autocorrects itself later
+[x] **Adds**: pull+12, cd = 60 ?  
+[x] **BelowZero**: pull+39(Alliance)/+37(Horde) ? < it autocorrects itself later
 
 ## Deathbringer Saurfang
 
-- [ ] **CombatStart**: CHAT_MSG_MONSTER_YELL
-  - Alliance=100.45, Horde=99.83
+[ ] **CombatStart**: CHAT_MSG_MONSTER_YELL  
+Alliance=100.45, Horde=99.83
   - var timers? WUT ??? need more logs
-  - PullAlliance > INSTANCE_ENCOUNTER_ENGAGE_UNIT = 100.5 | 100.66
+  - PullAlliance > INSTANCE_ENCOUNTER_ENGAGE_UNIT = 100.5 | 100.66 | 100.55
     - PullAlliance RU	= "Все павшие воины Орды, все дохлые псы Альянса – все пополнят армию Короля-лича. Даже сейчас валь'киры воскрешают ваших покойников, чтобы те стали частью Плети!"
     - PullAlliance EN	= "For every Horde soldier that you killed -- for every Alliance dog that fell, the Lich King's armies grew. Even now the val'kyr work to raise your fallen as Scourge."	
   - PullHorde > INSTANCE_ENCOUNTER_ENGAGE_UNIT = 99.88
     - PullHorde RU	= "Кор'крон, выдвигайтесь! Герои, будьте начеку. Плеть только что..."
     - PullHorde EN	= "Kor'kron, move out! Champions, watch your backs. The Scourge have been..."
 
-- [ ] **timerCallBloodBeast**: 
-  - SPELL_SUMMON 72172, 72173 72356, 72357, 72358
-  - pull+40, cd=40
-    - sometimes missing all SPELL_SUMMON events ...
-    - but we still need this to get beasts GUIDs =_=
-      - maybe scan CID instead of GUIDs ?
+[ ] **timerCallBloodBeast**: SPELL_SUMMON 72172, 72173 72356, 72357, 72358  
+ pull+40, cd=40  
+  - sometimes missing all SPELL_SUMMON events ...
+  - but we still need this to get beasts GUIDs =_=
+    - maybe scan CID instead of GUIDs ?
   - [ ] use SPELL_CAST_SUCCESS 72172, 72173 72356, 72357, 72358 for timer ?
   - or UNIT_SPELLCAST_SUCCEEDED boss1 > spellname=GetSpellInfo(72173)
     - check if events exist on 10nm/10hc/25nm
   - [x] fix prewarning, from 10s to 5s
 
-- [x] **timerRuneofBlood**: SPELL_CAST_SUCCESS 72410
-  - pull+19.2, cd=19.5
-    - pull:19.20 | 19.24
-    - cd 19.59, 19.64 | 19.59, 19.55, 19.57, 19.51
+[x] **timerRuneofBlood**: SPELL_CAST_SUCCESS 72410  
+pull+19.2, cd=19.5  
+  - pull:19.20 | 19.24
+  - cd 19.59, 19.64 | 19.59, 19.55, 19.57, 19.51
 
-- [x] **timerBoilingBlood**: SPELL_CAST_SUCCESS 72385, 72441, 72442, 72443
-  - pull+19.1, cd=v15.5-19.5
-    - pull:19.13 | 19.12
-    - cd 15.97, 19.19 | 15.93, 19.00, 17.13, 15.80
+[x] **timerBoilingBlood**: SPELL_CAST_SUCCESS 72385, 72441, 72442, 72443  
+pull+19.1, cd=v15.5-19.5
+  - pull:19.13 | 19.12
+  - cd 15.97, 19.19 | 15.93, 19.00, 17.13, 15.80
 
-- [x] **timerBloodNova**: SPELL_CAST_START 73058, 72378
-  - pull+20, cd=20
-    - [x] pull:20.05 | 20.04
-    - [x] cd 20.11, 20.00 | 20.19, 20.04, 20.09, 20.01
+[x] **timerBloodNova**: SPELL_CAST_START 73058, 72378  
+pull+20, cd=20  
+  - [x] pull:20.05 | 20.04
+  - [x] cd 20.11, 20.00 | 20.19, 20.04, 20.09, 20.01
 
 # The Plagueworks
 
@@ -125,31 +166,52 @@
 
 ## Festergut (left)
 
-- [ ] **timerGooCD**: UNIT_SPELLCAST_SUCCEEDED boss1 > GetSpellInfo(72299)
-  - pull+13 ? 25hc cd=10 ? 10hc cd=15 ?
-    - 2026.02.20 25hc: pull:16.58, cd=12.57, 11.67, 12.96, 21.68, 14.40, 12.98, 10.14, 13.78, 12.46
-    - 2026.02.16 25hc: pull:17.93, cd=10.56, 10.51, 13.44, 26.25, 11.91, 14.59, 10.73, 10.09, 14.06
+### Announces
 
-- [x] **timerGasSporeCD**: SPELL_CAST_SUCCESS 69278, 71221
-  - pull+20, cd=v40.0-43.5
-    - pull:19.94 | 19.95 | 19.94
-    - cd 40.09, 43.38 | 40.10, 41.48 | 40.13, 41.29
+### Warnings
 
-- [x] **timerGastricBloatCD**: SPELL_AURA_APPLIED 72219, 72551, 72552, 72553
-  - pull+v10.8-11.0, cd=v12.0-13.0
-    - pull:10.86, 12.33, 12.03, 12.41, 12.20, 12.47, 12.33, 12.17
-    - pull:10.97, 12.22, 12.41, 12.41, 12.45, 12.20, 12.32, 12.14, 12.08, 12.48
-    - pull:10.91, 12.26, 12.26, 12.51, 12.54, 12.28, 12.21, 12.52, 12.07, 11.97, 13.79
+[x] specWarnPungentBlight: warn on cast start +aesoon  
+[x] specWarnInhaled3: warn on 3 boss stacks +holdit  
+[x] specWarnGastricBloat: warn on 9 stacks +stackhigh
 
-- [x] **timerInhaledBlight**: SPELL_AURA_APPLIED 69166, 71912
-  - pull+v33.4-33.6, cd=v33.5-35.0
-    - 25hc pull:33.44, 34.98, 34.98
-    - 25hc pull:33.44, 33.73, 34.36
-    - 25hc pull:33.58, 34.15, 33.62
+### Timers
 
-- **VileGas**
-  - no timers ? is it random or what ?
-  - куда прикрутить отображение ренжи до боя ?
+[ ] **timerGooCD**: UNIT_SPELLCAST_SUCCEEDED boss1 > GetSpellInfo(72299)  
+25hc pull 16.5-19.5 ? cd=10.5-26.5 ?  
+10nm/10hc/25nm pull ? cd=30 ?
+  - what pull/cd on 10nm/25nm/10hc ?
+    - [2026.02.16] 25hc: pull:17.93, 10.56, 10.51, 13.44, 26.25, 11.91, 14.59, 10.73, 10.09, 14.06
+    - [2026.02.20] 25hc: pull:16.58, 12.57, 11.67, 12.96, 21.68, 14.40, 12.98, 10.14, 13.78, 12.46
+    - [2026.03.20] 25hc: pull:19.20, 22.75, 13.95, 12.59, 14.66, 13.52, 11.36, 14.48, 25.54, 12.04, 11.57, 12.98, 14.84
+
+[x] **timerGasSporeCD**: SPELL_CAST_SUCCESS 69278, 71221  
+pull+20, cd=v40.0-43.5 (4th cast "v50.0-51.5")
+  - 25hc pull:20.06, 40.06, 42.28, 50.42, 40.05
+  - 25hc pull:19.98, 40.07, 41.91, 51.53, 40.06
+
+[x] **timerGastricBloatCD**: SPELL_AURA_APPLIED 72219, 72551, 72552, 72553
+pull+v10.8-11.0, cd=v12.0-13.0  
+  - pull:10.86, 12.33, 12.03, 12.41, 12.20, 12.47, 12.33, 12.17
+  - pull:10.97, 12.22, 12.41, 12.41, 12.45, 12.20, 12.32, 12.14, 12.08, 12.48
+  - pull:10.91, 12.26, 12.26, 12.51, 12.54, 12.28, 12.21, 12.52, 12.07, 11.97, 13.79  
+
+[x] **timerInhaledBlight**: SPELL_AURA_APPLIED 69166, 71912  
+pull+v33.4-33.6, cd=v33.5-35.0
+  - 25hc pull:33.44, 34.98, 34.98
+  - 25hc pull:33.44, 33.73, 34.36
+  - 25hc pull:33.58, 34.15, 33.62
+
+[x] **timerPungentBlight**: SPELL_AURA_APPLIED 69166, 71912 (stacks>=3)  
+3rd stack +30.3
+  - [ ] make it v30.3-31.5 or nah
+    - 25hc 30.34 | 31.44 | 30.8 ... +3s cast time
+
+[ ] **timerVileGasCD**: SPELL_CAST_SUCCESS 69240, 71218, 73019, 73020  
+pull+9.95, cd= {30, 40, 41, 20, 30, 40}
+  - how the f that works ? any elpers ?
+    - 25hc pull:9.92, 30.06, 40.08, 41.48, 20.76
+    - 25hc pull:10.05, 30.00, 40.08, **62.68**, 30.00 ... [2026-03-20]
+    - 25hc pull:9.93, 30.14, 39.98, 41.98, 21.40, 30.11, 40.08
 
 ## P.Putricide
 
